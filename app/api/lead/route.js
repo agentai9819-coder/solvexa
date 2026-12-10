@@ -1,4 +1,7 @@
+import nodemailer from "nodemailer";
+
 const concierge = "hello@solvexa.dpdns.org";
+const defaultRecipient = "agentai.9819@gmail.com";
 const fieldLimits = { business: 150, name: 120, email: 200, location: 170 };
 const plans = ["Signature Launch", "Flagship Authority"];
 const emailPattern = /^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+$/;
@@ -68,37 +71,40 @@ export async function POST(request) {
   }
   const plan = plans.includes(data.plan) ? data.plan : "";
 
-  const apiKey = process.env.BREVO_API_KEY?.trim();
-  const sender = process.env.BREVO_SENDER_EMAIL?.trim() || concierge;
+  const gmailUser = process.env.GMAIL_USER?.trim();
+  const gmailPass = process.env.GMAIL_APP_PASSWORD?.replace(/\s+/g, "").trim();
+  const recipient = process.env.BREVO_TO_EMAIL?.trim() || process.env.ADMIN_EMAIL?.trim() || defaultRecipient;
   const fallback = { error: "Online submission is temporarily unavailable. You can retry or send your details directly by email." };
-  if (!apiKey || !emailPattern.test(sender)) return respond(503, fallback);
+  if (!gmailUser || !gmailPass || !emailPattern.test(gmailUser) || !emailPattern.test(recipient)) {
+    console.error("Gmail SMTP configuration missing or invalid");
+    return respond(503, fallback);
+  }
 
   try {
-    const result = await fetch("https://api.brevo.com/v3/smtp/email", {
-      method: "POST",
-      headers: { "api-key": apiKey, "Content-Type": "application/json", Accept: "application/json" },
-      signal: AbortSignal.timeout(8000),
-      body: JSON.stringify({
-        sender: { name: "Solvexa Website", email: sender },
-        to: [{ email: concierge }],
-        replyTo: { email: lead.email, name: lead.name },
-        subject: "Solvexa | New homepage concept request",
-        textContent: [
-          "Business: " + lead.business,
-          "Name: " + lead.name,
-          "Work email: " + lead.email,
-          "City & industry: " + lead.location,
-          ...(plan ? ["Selected package: " + plan] : []),
-        ].join("\n"),
-      }),
+    const transporter = nodemailer.createTransport({
+      service: "gmail",
+      auth: { user: gmailUser, pass: gmailPass },
     });
-    if (result.status !== 201) {
-      console.error("Brevo lead notification rejected", result.status);
+    const info = await transporter.sendMail({
+      from: { name: "Solvexa Leads", address: gmailUser },
+      to: recipient,
+      replyTo: { name: lead.name, address: lead.email },
+      subject: "Solvexa | New homepage concept request",
+      text: [
+        "Business: " + lead.business,
+        "Name: " + lead.name,
+        "Work email: " + lead.email,
+        "City & industry: " + lead.location,
+        ...(plan ? ["Selected package: " + plan] : []),
+      ].join("\n"),
+    });
+    if (!info.messageId) {
+      console.error("Gmail lead notification did not return a messageId");
       return respond(502, fallback);
     }
-    return respond(201, { ok: true });
-  } catch {
-    console.error("Brevo lead notification could not be confirmed");
+    return respond(200, { ok: true });
+  } catch (error) {
+    console.error("Gmail lead notification failed", error instanceof Error ? error.message : error);
     return respond(503, { error: "We couldn’t confirm your request. Please retry or email the concierge directly." });
   }
 }
