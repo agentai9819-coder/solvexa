@@ -1,0 +1,11 @@
+.obsidian-shell {
+  font-family: var(--font-instrument), "Instrument Sans", sans-serif;
+  background-color: #0B0F17;
+  color: #DFE2EE;
+}
+
+.obsidian-shell h1,
+.obsidian-shell h2,
+.obsidian-shell h3 {
+  font-family: var(--font-red-hat), "Red Hat Text", sans-serif;
+}
