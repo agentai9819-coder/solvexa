@@ -17,7 +17,7 @@ import {
   Zap,
 } from "lucide-react";
 import { parseServices, useLeadClaim } from "./useLeadClaim";
-import { RiftTransition, WarpedGrid } from "../../../components/signature-motion";
+import { WarpedGrid } from "../../../components/signature-motion";
 
 const Sculpture = dynamic(() => import("../../../sculpture"), {
   ssr: false,
