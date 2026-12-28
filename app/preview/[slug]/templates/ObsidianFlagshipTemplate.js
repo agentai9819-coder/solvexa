@@ -17,6 +17,7 @@ import {
   Zap,
 } from "lucide-react";
 import { parseServices, useLeadClaim } from "./useLeadClaim";
+import { RiftTransition, WarpedGrid } from "../../../components/signature-motion";
 
 const Sculpture = dynamic(() => import("../../../sculpture"), {
   ssr: false,
@@ -122,6 +123,7 @@ export default function ObsidianFlagshipTemplate({ lead }) {
           pointer.current = { x: 0, y: 0 };
         }}
       >
+        <WarpedGrid stroke="rgba(243, 213, 155, 0.14)" highlight="rgba(243, 213, 155, 0.28)" />
         <div className="max-w-6xl mx-auto px-6 py-16 md:py-24 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
           <div className="lg:col-span-7 flex flex-col gap-6 relative z-10">
             <div className="inline-flex flex-wrap items-center gap-2 self-start px-3 py-1.5 rounded-full bg-[#181C24] border border-[#F3D59B]/30 text-xs font-mono text-[#F3D59B]">
