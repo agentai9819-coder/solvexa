@@ -22,6 +22,10 @@ const splineMono = Spline_Sans_Mono({
 export const metadata = {
   title: "Solvexa — Lead Discovery & Outreach CRM",
   description: "Executive dark-mode B2B outreach and lead discovery CRM.",
+  robots: {
+    index: false,
+    follow: false,
+  },
 };
 
 export default function DashboardLayout({ children }) {
