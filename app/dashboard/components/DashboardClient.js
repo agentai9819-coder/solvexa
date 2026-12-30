@@ -523,7 +523,8 @@ export default function DashboardClient({
               aria-label="Outreach KPIs"
               className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-lg items-stretch"
             >
-              <article className="h-full flex flex-col justify-between p-gutter-xl rounded-md bg-surface-container-low/80 backdrop-blur-md border border-outline-variant">
+              <article className="group relative overflow-hidden h-full flex flex-col justify-between p-gutter-xl rounded-xl bg-[#0b0d12]/90 backdrop-blur-md border border-white/10 hover:border-primary/40 transition-colors">
+                <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-primary/45 to-transparent" aria-hidden="true" />
                 <header className="flex items-center justify-between gap-gutter-sm mb-gutter-md">
                   <h2 className="font-label text-label-md text-on-surface-variant">
                     Total Scraped Leads
@@ -534,13 +535,14 @@ export default function DashboardClient({
                   <span className="font-headline text-headline-lg text-on-surface tabular-nums">
                     {Number(stats.totalLeads || 0).toLocaleString("en-US")}
                   </span>
-                  <span className="font-label text-label-md text-success tabular-nums">
+                  <span className="px-2 py-0.5 rounded-full bg-success/10 border border-success/25 font-label text-label-sm text-success tabular-nums">
                     Active DB
                   </span>
                 </div>
               </article>
 
-              <article className="h-full flex flex-col justify-between p-gutter-xl rounded-md bg-surface-container-low/80 backdrop-blur-md border border-outline-variant">
+              <article className="group relative overflow-hidden h-full flex flex-col justify-between p-gutter-xl rounded-xl bg-[#0b0d12]/90 backdrop-blur-md border border-white/10 hover:border-primary/40 transition-colors">
+                <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-primary/45 to-transparent" aria-hidden="true" />
                 <header className="flex items-center justify-between gap-gutter-sm mb-gutter-md">
                   <h2 className="font-label text-label-md text-on-surface-variant">
                     No-Website Qualified Leads
@@ -551,13 +553,14 @@ export default function DashboardClient({
                   <span className="font-headline text-headline-lg text-primary tabular-nums">
                     {Number(stats.noWebsiteCount || 0).toLocaleString("en-US")}
                   </span>
-                  <span className="font-body text-body-sm text-on-surface-variant tabular-nums">
+                  <span className="px-2 py-0.5 rounded-full bg-primary/10 border border-primary/25 font-label text-label-sm text-primary tabular-nums">
                     {stats.matchRate}% match
                   </span>
                 </div>
               </article>
 
-              <article className="h-full flex flex-col justify-between p-gutter-xl rounded-md bg-surface-container-low/80 backdrop-blur-md border border-outline-variant">
+              <article className="group relative overflow-hidden h-full flex flex-col justify-between p-gutter-xl rounded-xl bg-[#0b0d12]/90 backdrop-blur-md border border-white/10 hover:border-primary/40 transition-colors">
+                <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-primary/45 to-transparent" aria-hidden="true" />
                 <header className="flex items-center justify-between gap-gutter-sm mb-gutter-sm">
                   <h2 className="font-label text-label-md text-on-surface-variant">
                     Pitches Sent Today
@@ -589,7 +592,8 @@ export default function DashboardClient({
                 </div>
               </article>
 
-              <article className="h-full flex flex-col justify-between p-gutter-xl rounded-md bg-surface-container-low/80 backdrop-blur-md border border-outline-variant">
+              <article className="group relative overflow-hidden h-full flex flex-col justify-between p-gutter-xl rounded-xl bg-[#0b0d12]/90 backdrop-blur-md border border-white/10 hover:border-primary/40 transition-colors">
+                <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-success/45 to-transparent" aria-hidden="true" />
                 <header className="flex items-center justify-between gap-gutter-sm mb-gutter-md">
                   <h2 className="font-label text-label-md text-on-surface-variant">
                     Replies / Calls Booked
@@ -600,7 +604,7 @@ export default function DashboardClient({
                   <span className="font-headline text-headline-lg text-on-surface tabular-nums">
                     {stats.repliedCount} / {stats.bookedCount}
                   </span>
-                  <span className="font-label text-label-md text-success tabular-nums">
+                  <span className="px-2 py-0.5 rounded-full bg-success/10 border border-success/25 font-label text-label-sm text-success tabular-nums">
                     {stats.replyRate}% reply
                   </span>
                 </div>
